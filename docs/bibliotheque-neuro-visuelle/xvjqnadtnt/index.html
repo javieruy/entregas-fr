@@ -1,35 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#020618">
-<title>Bibliothèque Neuro-Visuelle · votre accès</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bibliothèque Neuro-Visuelle</title>
+
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;background:#f6faff;color:#020618;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.top{background:#020618;color:#fff;text-align:center;padding:34px 16px 30px}
-.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid #f6c919;color:#f6c919;padding:6px 14px;border-radius:99px}
-h1{font-size:clamp(24px,5.5vw,36px);line-height:1.15;margin:14px auto 0;max-width:640px}
-main{max-width:640px;margin:0 auto;padding:28px 16px 48px}
-.card{background:#fff;border:1px solid #dee5ef;border-radius:14px;padding:22px}
-h2{margin:0 0 10px;font-size:20px}
-p{margin:0 0 12px;line-height:1.55;color:#586474}
-.next{border-left:4px solid #006fd9}
-</style>
+/* HUB DE ENTREGA: la única URL que recibe el comprador. Sin OTOs, sin contactos, noindex. */
+:root{--bg:#f6faff;--paper:#ffffff;--ink:#020618;--ink-soft:#586474;--accent:#006fd9;--accent-dark:#00419a;--line:#dee5ef}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:'system-ui',-apple-system,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Georgia',Georgia,serif;line-height:1.15;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(160deg,var(--accent-dark),var(--accent));color:var(--paper);padding:48px 0 64px;text-align:center}
+.hero .kicker{display:inline-block;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:5px 14px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(28px,6vw,48px);margin-bottom:10px}
+.hero p{font-size:18px;opacity:.93;max-width:640px;margin:0 auto}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stats span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px}
+.core{position:relative;margin:-36px auto 36px;background:var(--paper);border:2px solid var(--accent);border-radius:20px;padding:26px;display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.10)}
+.core img{width:100%;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.18);display:block}
+.core .ph{aspect-ratio:2/3;border-radius:10px;background:linear-gradient(160deg,var(--accent),var(--accent-dark))}
+.tag{display:inline-block;background:var(--accent);color:var(--paper);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.core h2{font-size:clamp(22px,4vw,32px);margin-bottom:8px}
+.core p{color:var(--ink-soft);margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border-radius:12px;background:var(--accent);color:var(--paper);font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 4px 0 var(--accent-dark)}
+.btn:hover{filter:brightness(1.05)}
+.sec{margin:0 0 40px}
+.sec h2{font-size:clamp(22px,4vw,30px);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:transform .12s,border-color .12s}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card .n{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-size:19px}
+.card p{color:var(--ink-soft);font-size:15px;flex:1}
+.card .go{font-weight:800;color:var(--accent-dark)}
+.card .btn{width:100%;min-height:46px;padding:10px 16px;font-size:16px}
+.acciones{display:inline-flex;flex-direction:column;align-items:stretch}
+.card .acciones{display:flex}
+.ver{display:block;margin-top:10px;font-weight:800;color:var(--accent-dark);text-decoration:none;text-align:center}
+.card .ver{margin-top:8px}
+.pasos{counter-reset:p;list-style:none;display:grid;gap:10px}
+.pasos li{counter-increment:p;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 58px;position:relative}
+.pasos li::before{content:counter(p);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--paper);font-weight:800;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;color:var(--ink-soft);font-size:13px;padding:10px 0 40px}
+@media (max-width:640px){.core{grid-template-columns:1fr;text-align:center;padding:20px}.core img,.core .ph{max-width:170px;margin:0 auto}.btn{width:100%}.acciones{display:flex}}
+body,h1,h2,h3,.btn{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}</style>
 </head>
 <body>
-<header class="top"><span class="badge">Votre accès</span><h1>Bibliothèque Neuro-Visuelle</h1></header>
-<main>
-<div class="card">
-<h2>Merci pour votre achat</h2>
-<p>Cette page est votre espace d'accès personnel à la Bibliothèque Neuro-Visuelle. Ajoutez-la à vos favoris : c'est ici que vous retrouverez vos supports à imprimer.</p>
-</div>
-<div class="card next" style="margin-top:16px">
-<h2>Prochain pas</h2>
-<p>Conservez cette adresse et revenez-y quand vous voulez : elle ne change pas.</p>
-</div>
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">Bienvenue · Bibliothèque Neuro-Visuelle</span>
+    <h1>Bibliothèque Neuro-Visuelle</h1>
+    <p>Les 9 parties de la bibliothèque et vos 6 bonus offerts vous attendent en PDF. Téléchargez-les, imprimez ce dont vous avez besoin et utilisez-les dès votre prochaine séance.</p>
+    <div class="stats"><span>Plus de 1 500 supports prêts</span><span>9 parties</span><span>6 bonus offerts</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="sec" style="margin-top:32px"><h2>Les 9 parties de la bibliothèque</h2><div class="grid"><div class="card"><span class="n">Partie 1</span><h3>Cartes de communication</h3><p>216 cartes réparties en 24 planches thématiques (besoins, émotions, repas, lieux…), émotions et actions en version garçon et fille, plus 2 bandes-phrases.</p><div class="acciones"><a class="btn" href="../../bibliotheque-neuro-visuelle/c9hvnjjyeq/bibliotheque-neuro-visuelle-01-cartes-de-communication.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../bibliotheque-neuro-visuelle/c9hvnjjyeq/" target="_blank" rel="noopener">Ouvrir →</a></div></div><div class="card"><span class="n">Partie 2</span><h3>Cartes de routine et plannings</h3><p>160 cartes de routine (80 en version garçon et 80 en version fille) et 10 plannings visuels pour structurer la journée.</p><div class="acciones"><a class="btn" href="../../bibliotheque-neuro-visuelle/gd8tn921bk/bibliotheque-neuro-visuelle-02-cartes-de-routine-et-plannings.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../bibliotheque-neuro-visuelle/gd8tn921bk/" target="_blank" rel="noopener">Ouvrir →</a></div></div><div class="card"><span class="n">Partie 3</span><h3>Jeux éducatifs</h3><p>180 jeux à imprimer en 8 types : memory, dominos, lotos, puzzles des nombres, ombres, intrus, séquences et tris.</p><div class="acciones"><a class="btn" href="../../bibliotheque-neuro-visuelle/lcs65fqybo/bibliotheque-neuro-visuelle-03-jeux-educatifs.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../bibliotheque-neuro-visuelle/lcs65fqybo/" target="_blank" rel="noopener">Ouvrir →</a></div></div><div class="card"><span class="n">Partie 4</span><h3>Fiches d&#x27;activités</h3><p>410 fiches en 13 thèmes : comptage, additions, soustractions, tracés, labyrinthes, motifs, coloriages, masques d&#x27;animaux et bien d&#x27;autres.</p><div class="acciones"><a class="btn" href="../../bibliotheque-neuro-visuelle/tbdratuljg/bibliotheque-neuro-visuelle-04-fiches-d-activites.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../bibliotheque-neuro-visuelle/tbdratuljg/" target="_blank" rel="noopener">Ouvrir →</a></div></div><div class="card"><span class="n">Partie 5</span><h3>Lecture et écriture</h3><p>220 fiches pour l&#x27;alphabet français : 26 lettres, 16 sons, paires, syllabes et « lis et relie ».</p><div class="acciones"><a class="btn" href="../../bibliotheque-neuro-visuelle/0qzy503hqt/bibliotheque-neuro-visuelle-05-lecture-ecriture.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../bibliotheque-neuro-visuelle/0qzy503hqt/" target="_blank" rel="noopener">Ouvrir →</a></div></div><div class="card"><span class="n">Partie 6</span><h3>Livre d&#x27;association</h3><p>Un livre d&#x27;association à scratch de 40 pages d&#x27;exercices en 6 types : images identiques, couleurs, formes, ombres, quantités et catégories.</p><div class="acciones"><a class="btn" href="../../bibliotheque-neuro-visuelle/ktvkrkzrmn/bibliotheque-neuro-visuelle-06-livre-d-association.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../bibliotheque-neuro-visuelle/ktvkrkzrmn/" target="_blank" rel="noopener">Ouvrir →</a></div></div><div class="card"><span class="n">Partie 7</span><h3>Jeux de cartes thérapeutiques</h3><p>12 jeux, 334 cartes : contraires, actions, catégories, animaux, métiers, questions pour discuter, « Que ferais-tu si… ? » et bien d&#x27;autres.</p><div class="acciones"><a class="btn" href="../../bibliotheque-neuro-visuelle/lghddkwr0x/bibliotheque-neuro-visuelle-07-jeux-de-cartes-therapeutiques.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../bibliotheque-neuro-visuelle/lghddkwr0x/" target="_blank" rel="noopener">Ouvrir →</a></div></div><div class="card"><span class="n">Partie 8</span><h3>Guides d&#x27;utilisation</h3><p>9 guides, un pour chaque catégorie de la bibliothèque : préparation, étapes, idées de jeux, niveaux et erreurs fréquentes.</p><div class="acciones"><a class="btn" href="../../bibliotheque-neuro-visuelle/gjheby8lfr/bibliotheque-neuro-visuelle-08-guides-d-utilisation.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../bibliotheque-neuro-visuelle/gjheby8lfr/" target="_blank" rel="noopener">Ouvrir →</a></div></div><div class="card"><span class="n">Partie 9</span><h3>Cartes-mots</h3><p>216 cartes-mots en 9 paquets thématiques : animaux, aliments, transports, couleurs, formes, nombres, vêtements et bien d&#x27;autres.</p><div class="acciones"><a class="btn" href="../../bibliotheque-neuro-visuelle/4a480sars0/bibliotheque-neuro-visuelle-09-cartes-mots.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../bibliotheque-neuro-visuelle/4a480sars0/" target="_blank" rel="noopener">Ouvrir →</a></div></div></div></section>
+  <section class="sec"><h2>Vos 6 bonus offerts</h2><div class="grid"><div class="card"><span class="n">1er bonus</span><h3>30 jeux éducatifs pour enfants autistes</h3><p>30 jeux prêts à l&#x27;emploi pour travailler l&#x27;attention, le tour de rôle, l&#x27;imitation et la perception, avec leurs annexes à imprimer.</p><div class="acciones"><a class="btn" href="../../bibliotheque-neuro-visuelle/rekcfqz2ep/bibliotheque-neuro-visuelle-bonus-1-30-jeux-educatifs-enfants-autistes.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../bibliotheque-neuro-visuelle/rekcfqz2ep/" target="_blank" rel="noopener">Ouvrir →</a></div></div><div class="card"><span class="n">2e bonus</span><h3>Kit de cartes thérapeutiques</h3><p>6 jeux × 24 cartes : émotions, habiletés sociales, situations sociales, confiance en soi, calme et anxiété, maîtrise de soi – avec un guide pour mener vos séances.</p><div class="acciones"><a class="btn" href="../../bibliotheque-neuro-visuelle/d27a3zrr9o/bibliotheque-neuro-visuelle-bonus-2-kit-de-cartes-therapeutiques.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../bibliotheque-neuro-visuelle/d27a3zrr9o/" target="_blank" rel="noopener">Ouvrir →</a></div></div><div class="card"><span class="n">3e bonus</span><h3>Recueil bonus : plus de 500 activités pour enfants</h3><p>510 fiches à imprimer : sudoku en images, « Qu&#x27;est-ce qui va ensemble ? », relier les points, découpage, symétrie, mots mêlés, première lettre et écriture des nombres.</p><div class="acciones"><a class="btn" href="../../bibliotheque-neuro-visuelle/rek00kl01d/bibliotheque-neuro-visuelle-bonus-3-recueil-500-activites.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../bibliotheque-neuro-visuelle/rek00kl01d/" target="_blank" rel="noopener">Ouvrir →</a></div></div><div class="card"><span class="n">4e bonus</span><h3>Attention et concentration : 20 stratégies</h3><p>20 stratégies pratiques pour aider l&#x27;enfant à rester attentif pendant la séance et à traverser plus sereinement les moments difficiles.</p><div class="acciones"><a class="btn" href="../../bibliotheque-neuro-visuelle/t4be8a3v9h/bibliotheque-neuro-visuelle-bonus-4-attention-et-concentration.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../bibliotheque-neuro-visuelle/t4be8a3v9h/" target="_blank" rel="noopener">Ouvrir →</a></div></div><div class="card"><span class="n">5e bonus</span><h3>Guide des comportements-défis</h3><p>Un guide pour prévenir et gérer les comportements-défis, avec un journal ABC et 2 modèles à remplir.</p><div class="acciones"><a class="btn" href="../../bibliotheque-neuro-visuelle/4zsue2uir1/bibliotheque-neuro-visuelle-bonus-5-guide-des-comportements-defis.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../bibliotheque-neuro-visuelle/4zsue2uir1/" target="_blank" rel="noopener">Ouvrir →</a></div></div><div class="card"><span class="n">6e bonus</span><h3>Manuel pratique de l&#x27;autisme</h3><p>15 chapitres pour comprendre les signes de l&#x27;autisme et soutenir le développement au quotidien – utile aussi pour guider les familles.</p><div class="acciones"><a class="btn" href="../../bibliotheque-neuro-visuelle/qaweyhzx8t/bibliotheque-neuro-visuelle-bonus-6-manuel-pratique-de-l-autisme.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../bibliotheque-neuro-visuelle/qaweyhzx8t/" target="_blank" rel="noopener">Ouvrir →</a></div></div></div></section>
+  <section class="sec"><h2>Prochaine étape</h2><ol class="pasos"><li>Téléchargez les 9 parties et les 6 bonus sur votre ordinateur ou votre téléphone.</li><li>Commencez par la partie 8 : le guide d&#x27;utilisation de chaque catégorie vous aide à choisir par où démarrer.</li><li>Imprimez un petit lot sur du papier épais et, si vous le pouvez, protégez les cartes avec du film à plastifier.</li><li>Essayez-les lors de votre prochaine séance et notez ce qui fonctionne le mieux avec l&#x27;enfant.</li></ol></section>
+  <p class="foot">Pour votre usage professionnel et familial. Revente et partage interdits.<br>Icônes : Microsoft Fluent Emoji (MIT License, © Microsoft Corporation)</p>
 </main>
 </body>
 </html>
