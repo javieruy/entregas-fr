@@ -1,33 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Votre accès · 120 cartes mentales de maths</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@700;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>120 cartes mentales de maths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  html, body { margin:0; background:#FFFDF8; color:#1A2747; font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  .wrap { max-width:560px; margin:0 auto; padding:64px 20px; text-align:center; }
-  .badge { display:inline-block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; background:#FDE68A; color:#1A2747; padding:6px 12px; border-radius:99px; font-weight:700; }
-  h1 { font-family:Lexend,system-ui,sans-serif; font-weight:800; font-size:28px; line-height:1.25; margin:18px 0 10px; }
-  p { font-size:17px; line-height:1.55; color:#2B3550; }
-  .card { background:#fff; border:1px solid #E7E3D8; border-radius:16px; padding:24px 20px; margin-top:28px; }
-  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:#047857; margin-right:8px; animation:p 1.6s infinite; }
-  @keyframes p { 50% { opacity:.3; } }
-  @media (prefers-reduced-motion: reduce) { .dot { animation:none; } }
+/* HUB DE ENTREGA: la única URL que recibe el comprador. Sin OTOs, sin contactos, noindex. */
+:root{--bg:#FFFDF8;--paper:#FFFFFF;--ink:#1A2747;--ink-soft:#2B3550;--accent:#047857;--accent-dark:#1A2747;--line:#E7E3D8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:'Nunito Sans',-apple-system,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Lexend',Georgia,serif;line-height:1.15;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(160deg,var(--accent-dark),var(--accent));color:var(--paper);padding:48px 0 64px;text-align:center}
+.hero .kicker{display:inline-block;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:5px 14px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(28px,6vw,48px);margin-bottom:10px}
+.hero p{font-size:18px;opacity:.93;max-width:640px;margin:0 auto}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stats span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px}
+.core{position:relative;margin:-36px auto 36px;background:var(--paper);border:2px solid var(--accent);border-radius:20px;padding:26px;display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.10)}
+.core img{width:100%;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.18);display:block}
+.core .ph{aspect-ratio:2/3;border-radius:10px;background:linear-gradient(160deg,var(--accent),var(--accent-dark))}
+.tag{display:inline-block;background:var(--accent);color:var(--paper);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.core h2{font-size:clamp(22px,4vw,32px);margin-bottom:8px}
+.core p{color:var(--ink-soft);margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border-radius:12px;background:var(--accent);color:var(--paper);font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 4px 0 var(--accent-dark)}
+.btn:hover{filter:brightness(1.05)}
+.sec{margin:0 0 40px}
+.sec h2{font-size:clamp(22px,4vw,30px);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:transform .12s,border-color .12s}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card .n{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-size:19px}
+.card p{color:var(--ink-soft);font-size:15px;flex:1}
+.card .go{font-weight:800;color:var(--accent-dark)}
+.card .btn{width:100%;min-height:46px;padding:10px 16px;font-size:16px}
+.acciones{display:inline-flex;flex-direction:column;align-items:stretch}
+.card .acciones{display:flex}
+.ver{display:block;margin-top:10px;font-weight:800;color:var(--accent-dark);text-decoration:none;text-align:center}
+.card .ver{margin-top:8px}
+.pasos{counter-reset:p;list-style:none;display:grid;gap:10px}
+.pasos li{counter-increment:p;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 58px;position:relative}
+.pasos li::before{content:counter(p);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--paper);font-weight:800;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;color:var(--ink-soft);font-size:13px;padding:10px 0 40px}
+@media (max-width:640px){.core{grid-template-columns:1fr;text-align:center;padding:20px}.core img,.core .ph{max-width:170px;margin:0 auto}.btn{width:100%}.acciones{display:flex}}
 </style>
 </head>
 <body>
+<header class="hero">
   <div class="wrap">
-    <span class="badge">Achat confirmé</span>
-    <h1>120 cartes mentales de maths : tout le programme, de la 6e à la Première, une notion par page</h1>
-    <p>Merci ! Nous finalisons la préparation de votre matériel. Cette même page sera mise à jour avec tous vos fichiers.</p>
-    <div class="card">
-      <p><span class="dot"></span><strong>Conservez ce lien</strong></p>
-      <p>C'est votre accès à vie. Revenez dans quelques heures : vous y trouverez les 120 cartes mentales et tous les bonus.</p>
-    </div>
+    <span class="kicker">Bienvenue · 120 cartes mentales de maths</span>
+    <h1>120 cartes mentales de maths</h1>
+    <p>Vos 120 cartes et vos 3 bonus offerts vous attendent en PDF. Téléchargez-les, imprimez celles dont vous avez besoin et ouvrez la carte de la notion dès qu&#x27;une question se pose.</p>
+    <div class="stats"><span>120 cartes</span><span>10 modules</span><span>3 bonus offerts</span></div>
   </div>
+</header>
+<main class="wrap">
+  <section class="core"><img src="../../cartes-maths-fr/hqs4rnbfch/portada.jpg" alt="120 cartes mentales de maths"><div><span class="tag">Votre produit principal</span><h2>120 cartes mentales de maths</h2><p>120 cartes, une notion par page : la règle, les étapes et un exercice résolu, de la 6e à la Première, en 10 modules.</p><div class="acciones"><a class="btn" href="../../cartes-maths-fr/hqs4rnbfch/120-cartes-mentales-maths.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../cartes-maths-fr/hqs4rnbfch/">Ouvrir →</a></div></div></section>
+  <section class="sec"><h2>Vos 3 bonus offerts</h2><div class="grid"><div class="card"><span class="n">1er bonus</span><h3>Cahier d&#x27;exercices de maths (avec corrigés)</h3><p>Des exercices sur le contenu des cartes — nombres relatifs, fractions, équations, graphiques, géométrie et statistiques — avec tous les corrigés.</p><div class="acciones"><a class="btn" href="../../cartes-maths-fr/ujfeuokwmz/bonus-1-cahier-exercices.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../cartes-maths-fr/ujfeuokwmz/" target="_blank" rel="noopener">Ouvrir →</a></div></div><div class="card"><span class="n">2e bonus</span><h3>Jeux et défis de maths</h3><p>Énigmes, bingos et défis « trouve l&#x27;erreur » pour réviser les notions sans que cela ressemble à des devoirs.</p><div class="acciones"><a class="btn" href="../../cartes-maths-fr/ihq26sc493/bonus-2-jeux-et-defis.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../cartes-maths-fr/ihq26sc493/" target="_blank" rel="noopener">Ouvrir →</a></div></div><div class="card"><span class="n">3e bonus</span><h3>Guide d&#x27;accompagnement pour parents et enseignants</h3><p>Des conseils simples pour accompagner les révisions avec les cartes : en classe, en cours particuliers et à la maison.</p><div class="acciones"><a class="btn" href="../../cartes-maths-fr/1z2hlvhjz2/bonus-3-guide-parents-enseignants.pdf" download>⬇ Télécharger le PDF</a><a class="ver" href="../../cartes-maths-fr/1z2hlvhjz2/" target="_blank" rel="noopener">Ouvrir →</a></div></div></div></section>
+  <section class="sec"><h2>Prochaine étape</h2><ol class="pasos"><li>Téléchargez les 120 cartes mentales et les 3 bonus sur votre ordinateur, votre tablette ou votre téléphone.</li><li>Repérez la notion du moment dans le sommaire : chaque carte tient sur une seule page.</li><li>Ouvrez la carte avec votre enfant ou vos élèves : la règle, les étapes et l&#x27;exercice résolu sont là.</li><li>Imprimez les cartes dont vous avez besoin et entraînez-vous avec le cahier d&#x27;exercices et ses corrigés.</li></ol></section>
+  <p class="foot">Pour votre usage personnel ou pédagogique. Revente et partage interdits.</p>
+</main>
 </body>
 </html>
