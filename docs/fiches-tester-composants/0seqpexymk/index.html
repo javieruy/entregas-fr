@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!-- HUB DE ENTREGA DEL UPSELL 1 (Rita, 2026-11-24). Hub aparte, solo para quien compra el upsell: no toca el hub del producto principal.
+     Lo arma armar_hub_upsell1.py desde idiomas/<xx>/hub.<xx>.json + paginas/textos/<xx>.json (nombres) + textos/ de Pepa.
+     Copia de plantillas/hub.html de la fábrica (2026-11-18-esquemas-electronicos), mismo estilo y paleta.
+     Sin OTO, sin contactos, noindex. Descarga primero en cada tarjeta (memoria/descarga-primero-en-el-hub.md).
+     El bloque marcado «bono» (comentarios de apertura y cierre) se repite una vez por bono. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Votre accès · 200 Fiches Visuelles pour Tester les Composants Électroniques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root { --bg:#FAF8F5; --dark:#24282F; --alt:#F2F3F7; --ink:#222329; --soft:#686B71; --accent:#2A77BF; --accent-dark:#1F5C95; --gold:#F6CC73; --green:#20835A; --line:rgba(34,35,41,.16); }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  h1, h2, h3 { font-family:Montserrat,Inter,sans-serif; font-weight:600; line-height:1.22; margin:0; font-feature-settings:"locl" 0; } /* sin las formas búlgaras cursivas: igual que las tapas y los PDF */
+  img { display:block; max-width:100%; height:auto; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 16px; }
+  .hero { background:var(--dark); color:#fff; text-align:center; padding:40px 0 72px; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:var(--green); padding:6px 14px; border-radius:99px; }
+  .hero h1 { font-size:clamp(22px,5vw,32px); margin:18px auto 12px; max-width:720px; }
+  .hero p { color:#D9DBE0; font-size:17px; margin:0 auto; max-width:600px; }
+  .stats { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:20px; }
+  .stats span { border:1px solid rgba(246,204,115,.6); color:var(--gold); border-radius:99px; padding:6px 14px; font-weight:700; font-size:15px; }
+  .core { background:#fff; border:2px solid var(--accent); border-radius:18px; margin:-44px 0 36px; overflow:hidden; box-shadow:0 16px 36px rgba(0,0,0,.10); }
+  .core .tapa { background:var(--alt); }
+  .core .cuerpo { padding:20px 18px 22px; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+  .core h2 { font-size:clamp(20px,4vw,26px); margin-bottom:8px; }
+  .core p { color:var(--soft); margin:0 0 16px; }
+  .btn { display:flex; align-items:center; justify-content:center; width:100%; min-height:54px; padding:12px 20px; border-radius:12px; background:var(--accent); color:#fff; font-weight:700; font-size:18px; text-decoration:none; box-shadow:0 4px 0 var(--accent-dark); }
+  .btn:hover, .btn:focus-visible { background:var(--accent-dark); }
+  .abrir { display:block; text-align:center; margin-top:12px; font-size:15px; font-weight:600; color:var(--accent); text-decoration:none; }
+  .meta { display:block; text-align:center; margin-top:6px; font-size:13px; color:var(--soft); }
+  .sec { margin:0 0 36px; }
+  .sec > h2 { font-size:clamp(20px,4vw,26px); margin-bottom:14px; }
+  .grid { display:grid; grid-template-columns:1fr; gap:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:start; }
+  .card img { border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,.14); }
+  .card .n { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
+  .card h3 { font-size:17px; margin:4px 0 6px; }
+  .card p { color:var(--soft); font-size:15px; margin:0; }
+  .card .acciones { grid-column:1 / -1; }
+  .card .btn { min-height:50px; font-size:17px; }
+  .pasos { list-style:none; counter-reset:p; margin:0; padding:0; display:grid; gap:10px; }
+  .pasos li { counter-increment:p; position:relative; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px 14px 58px; }
+  .pasos li::before { content:counter(p); position:absolute; left:14px; top:12px; width:32px; height:32px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .nota { background:var(--alt); border-radius:16px; padding:18px; margin-bottom:12px; }
+  .nota h3 { font-size:17px; margin-bottom:6px; }
+  .nota p { margin:0; color:var(--soft); }
+  .nota .ver { display:inline-block; margin-top:10px; font-size:13px; font-weight:700; color:var(--green); }
+  .proximo { background:var(--dark); color:#fff; border-radius:16px; padding:22px 18px; }
+  .proximo h2 { color:var(--gold); font-size:22px; margin-bottom:8px; }
+  .proximo p { margin:0; color:#E6E7EA; }
+  .pie { text-align:center; color:var(--soft); font-size:13px; padding:28px 0 40px; }
+  @media (min-width:700px) {
+    .core { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; }
+    .core .tapa { height:100%; display:flex; align-items:center; }
+    .core .cuerpo { padding:26px; }
+    .grid { grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">✓ Achat confirmé</span>
+    <h1>200 Fiches Visuelles pour Tester les Composants Électroniques</h1>
+    <p>Voici tout ce que vous avez acheté. Téléchargez-le, ouvrez-le à l&#x27;écran ou imprimez-le pour l&#x27;établi.</p>
+    <div class="stats"><span>200 fiches</span><span>10 modules</span><span>4 bonus</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="core">
+    <div class="tapa"><img src="img/core.webp" width="960" height="678" alt="200 Fiches Visuelles pour Tester les Composants Électroniques"></div>
+    <div class="cuerpo">
+      <span class="tag">Produit principal</span>
+      <h2>200 Fiches Visuelles pour Tester les Composants Électroniques</h2>
+      <p>Chaque fiche est un test tenant sur une seule page. Vous l&#x27;ouvrez à l&#x27;établi, suivez les 3 étapes et comparez ce que vous voyez à l&#x27;écran avec le tableau des lectures.</p>
+      <a class="btn" href="200-fiches-tester-composants.pdf" download="200-fiches-tester-composants.pdf">⬇ Télécharger le PDF</a>
+      <a class="abrir" href="200-fiches-tester-composants.pdf" target="_blank" rel="noopener">Ouvrir dans le navigateur →</a>
+      <span class="meta">PDF · 218 pages · 7,1 Mo</span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Vos 4 bonus</h2>
+    <div class="grid">
+
+      <div class="card">
+        <img src="img/bono-1.webp" width="96" height="136" alt="Bonus 1 " loading="lazy">
+        <div>
+          <span class="n">Bonus 1 </span>
+          <h3>30 Cas de Mesures Commentés</h3>
+          <p>Chaque page est une mesure d&#x27;atelier, du plus simple au plus difficile : quel appareil, quel symptôme, ce qui a été mesuré et ce que cela signifie.</p>
+        </div>
+        <div class="acciones">
+          <a class="btn" href="bonus-1-30-cas-de-mesures-commentes.pdf" download="bonus-1-30-cas-de-mesures-commentes.pdf">⬇ Télécharger le PDF</a>
+          <a class="abrir" href="bonus-1-30-cas-de-mesures-commentes.pdf" target="_blank" rel="noopener">Ouvrir dans le navigateur →</a>
+          <span class="meta">PDF · 33 pages · 0,6 Mo</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/bono-2.webp" width="96" height="136" alt="Bonus 2 " loading="lazy">
+        <div>
+          <span class="n">Bonus 2 </span>
+          <h3>Atlas Rapide des Lectures et des Erreurs d&#x27;Interprétation</h3>
+          <p>Une lecture bizarre ne signifie pas toujours une pièce HS. Vous voyez ici ce que veut dire chaque lecture troublante et quoi faire.</p>
+        </div>
+        <div class="acciones">
+          <a class="btn" href="bonus-2-atlas-lectures-et-erreurs.pdf" download="bonus-2-atlas-lectures-et-erreurs.pdf">⬇ Télécharger le PDF</a>
+          <a class="abrir" href="bonus-2-atlas-lectures-et-erreurs.pdf" target="_blank" rel="noopener">Ouvrir dans le navigateur →</a>
+          <span class="meta">PDF · 19 pages · 0,5 Mo</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/bono-3.webp" width="96" height="136" alt="Bonus 3 " loading="lazy">
+        <div>
+          <span class="n">Bonus 3 </span>
+          <h3>Organigrammes de Décision : Quel Test Faire Ensuite</h3>
+          <p>Vous mesurez, l&#x27;afficheur donne un nombre et vous ne savez pas quoi faire ensuite. Chaque organigramme vous indique le test suivant et la fiche à ouvrir pour le faire.</p>
+        </div>
+        <div class="acciones">
+          <a class="btn" href="bonus-3-organigrammes-de-decision.pdf" download="bonus-3-organigrammes-de-decision.pdf">⬇ Télécharger le PDF</a>
+          <a class="abrir" href="bonus-3-organigrammes-de-decision.pdf" target="_blank" rel="noopener">Ouvrir dans le navigateur →</a>
+          <span class="meta">PDF · 23 pages · 0,8 Mo</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/bono-4.webp" width="96" height="136" alt="Bonus 4 " loading="lazy">
+        <div>
+          <span class="n">Bonus 4 </span>
+          <h3>Checklist de Sécurité et de Préparation de l&#x27;Établi</h3>
+          <p>Avant chaque mesure, relisez la page qui convient. Deux minutes de préparation évitent la plupart des accidents et des pièces abîmées.</p>
+        </div>
+        <div class="acciones">
+          <a class="btn" href="bonus-4-checklist-securite-etabli.pdf" download="bonus-4-checklist-securite-etabli.pdf">⬇ Télécharger le PDF</a>
+          <a class="abrir" href="bonus-4-checklist-securite-etabli.pdf" target="_blank" rel="noopener">Ouvrir dans le navigateur →</a>
+          <span class="meta">PDF · 13 pages · 0,3 Mo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Par où commencer</h2>
+    <ol class="pasos">
+      <li>Téléchargez les 5 PDF et enregistrez-les sur votre téléphone ou votre ordinateur.</li>
+      <li>Si c&#x27;est votre première fois avec le multimètre, lisez tout le module 1 : vous y trouverez les fonctions, les pointes et les lectures qui prêtent à confusion.</li>
+      <li>Si vous savez déjà quelle pièce vous soupçonnez, allez directement à son module grâce à l&#x27;index. Si vous n&#x27;avez que le symptôme (« ne s&#x27;allume pas », « chauffe »), commencez par le module 10.</li>
+    </ol>
+  </section>
+
+  <section class="sec">
+    <div class="nota"><h3>Conservez ce lien</h3><p>Cette page est votre accès au matériel à tout moment.</p></div>
+  </section>
+
+  <section class="proximo">
+    <h2>Prochaine étape</h2>
+    <p>Vous savez maintenant lire ce que vous dit le multimètre. La prochaine étape est de l&#x27;utiliser à votre établi : choisissez un appareil que vous avez mis de côté, commencez par la fiche 181 et suivez le parcours sans sauter d&#x27;étape.</p>
+  </section>
+</main>
+<footer class="pie">©️ Tous droits réservés.</footer>
+</body>
+</html>

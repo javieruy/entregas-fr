@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!-- HUB DE ENTREGA DEL UPSELL 2 (Rita, 2026-11-25). Hub aparte, solo para quien compra el upsell: no toca el hub del producto principal.
+     Lo arma armar_hub_upsell2.py desde idiomas/<xx>/hub.<xx>.json + ui.<xx>.json (títulos) + paginas/textos/u2-<xx>.json (etiquetas) + textos/ de Pepa.
+     Copia de upsell1/plantillas/hub-upsell1.html, mismo estilo y paleta.
+     Sin OTO, sin contactos, noindex. Descarga primero en cada tarjeta (memoria/descarga-primero-en-el-hub.md).
+     El bloque marcado «bono» (comentarios de apertura y cierre) se repite una vez por bono. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Votre accès · 120 Fiches Visuelles pour Localiser les Pannes sur les Cartes Électroniques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root { --bg:#FAF8F5; --dark:#24282F; --alt:#F2F3F7; --ink:#222329; --soft:#686B71; --accent:#2A77BF; --accent-dark:#1F5C95; --gold:#F6CC73; --green:#20835A; --line:rgba(34,35,41,.16); }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  h1, h2, h3 { font-family:Montserrat,Inter,sans-serif; font-weight:600; line-height:1.22; margin:0; font-feature-settings:"locl" 0; } /* sin las formas búlgaras cursivas: igual que las tapas y los PDF */
+  img { display:block; max-width:100%; height:auto; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 16px; }
+  .hero { background:var(--dark); color:#fff; text-align:center; padding:40px 0 72px; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:var(--green); padding:6px 14px; border-radius:99px; }
+  .hero h1 { font-size:clamp(22px,5vw,32px); margin:18px auto 12px; max-width:720px; }
+  .hero p { color:#D9DBE0; font-size:17px; margin:0 auto; max-width:600px; }
+  .stats { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:20px; }
+  .stats span { border:1px solid rgba(246,204,115,.6); color:var(--gold); border-radius:99px; padding:6px 14px; font-weight:700; font-size:15px; }
+  .core { background:#fff; border:2px solid var(--accent); border-radius:18px; margin:-44px 0 36px; overflow:hidden; box-shadow:0 16px 36px rgba(0,0,0,.10); }
+  .core .tapa { background:var(--alt); }
+  .core .cuerpo { padding:20px 18px 22px; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+  .core h2 { font-size:clamp(20px,4vw,26px); margin-bottom:8px; }
+  .core p { color:var(--soft); margin:0 0 16px; }
+  .btn { display:flex; align-items:center; justify-content:center; width:100%; min-height:54px; padding:12px 20px; border-radius:12px; background:var(--accent); color:#fff; font-weight:700; font-size:18px; text-decoration:none; box-shadow:0 4px 0 var(--accent-dark); }
+  .btn:hover, .btn:focus-visible { background:var(--accent-dark); }
+  .abrir { display:block; text-align:center; margin-top:12px; font-size:15px; font-weight:600; color:var(--accent); text-decoration:none; }
+  .meta { display:block; text-align:center; margin-top:6px; font-size:13px; color:var(--soft); }
+  .sec { margin:0 0 36px; }
+  .sec > h2 { font-size:clamp(20px,4vw,26px); margin-bottom:14px; }
+  .grid { display:grid; grid-template-columns:1fr; gap:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:start; }
+  .card img { border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,.14); }
+  .card .n { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
+  .card h3 { font-size:17px; margin:4px 0 6px; }
+  .card p { color:var(--soft); font-size:15px; margin:0; }
+  .card .acciones { grid-column:1 / -1; }
+  .card .btn { min-height:50px; font-size:17px; }
+  .pasos { list-style:none; counter-reset:p; margin:0; padding:0; display:grid; gap:10px; }
+  .pasos li { counter-increment:p; position:relative; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px 14px 58px; }
+  .pasos li::before { content:counter(p); position:absolute; left:14px; top:12px; width:32px; height:32px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .nota { background:var(--alt); border-radius:16px; padding:18px; margin-bottom:12px; }
+  .nota h3 { font-size:17px; margin-bottom:6px; }
+  .nota p { margin:0; color:var(--soft); }
+  .nota .ver { display:inline-block; margin-top:10px; font-size:13px; font-weight:700; color:var(--green); }
+  .proximo { background:var(--dark); color:#fff; border-radius:16px; padding:22px 18px; }
+  .proximo h2 { color:var(--gold); font-size:22px; margin-bottom:8px; }
+  .proximo p { margin:0; color:#E6E7EA; }
+  .pie { text-align:center; color:var(--soft); font-size:13px; padding:28px 0 40px; }
+  @media (min-width:700px) {
+    .core { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; }
+    .core .tapa { height:100%; display:flex; align-items:center; }
+    .core .cuerpo { padding:26px; }
+    .grid { grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">✓ Achat confirmé</span>
+    <h1>120 Fiches Visuelles pour Localiser les Pannes sur les Cartes Électroniques</h1>
+    <p>Voici tout ce que vous avez acheté. Téléchargez-le, ouvrez-le à l&#x27;écran ou imprimez-le pour l&#x27;établi.</p>
+    <div class="stats"><span>120 fiches</span><span>6 modules</span><span>4 bonus</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="core">
+    <div class="tapa"><img src="img/core.webp" width="960" height="678" alt="120 Fiches Visuelles pour Localiser les Pannes sur les Cartes Électroniques"></div>
+    <div class="cuerpo">
+      <span class="tag">Produit principal</span>
+      <h2>120 Fiches Visuelles pour Localiser les Pannes sur les Cartes Électroniques</h2>
+      <p>Chaque fiche présente un symptôme sur une seule page. Vous l&#x27;ouvrez à l&#x27;établi, vous regardez la carte par blocs, vous mesurez aux points indiqués et vous comparez avec le tableau.</p>
+      <a class="btn" href="120-fiches-localiser-pannes.pdf" download="120-fiches-localiser-pannes.pdf">⬇ Télécharger le PDF</a>
+      <a class="abrir" href="120-fiches-localiser-pannes.pdf" target="_blank" rel="noopener">Ouvrir dans le navigateur →</a>
+      <span class="meta">PDF · 132 pages · 3,9 Mo</span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Vos 4 bonus</h2>
+    <div class="grid">
+
+      <div class="card">
+        <img src="img/bono-1.webp" width="96" height="136" alt="Bonus 1 " loading="lazy">
+        <div>
+          <span class="n">Bonus 1 </span>
+          <h3>Atlas Visuel des Signes de Panne Visibles sur les Cartes Électroniques</h3>
+          <p>Beaucoup de pannes se voient avant de mesurer. Cet atlas réunit 19 signes physiques : comment les reconnaître, quelle pièce ils trahissent souvent et que mesurer pour le confirmer.</p>
+        </div>
+        <div class="acciones">
+          <a class="btn" href="bonus-1-atlas-signes-de-panne.pdf" download="bonus-1-atlas-signes-de-panne.pdf">⬇ Télécharger le PDF</a>
+          <a class="abrir" href="bonus-1-atlas-signes-de-panne.pdf" target="_blank" rel="noopener">Ouvrir dans le navigateur →</a>
+          <span class="meta">PDF · 23 pages · 0,5 Mo</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/bono-2.webp" width="96" height="136" alt="Bonus 2 " loading="lazy">
+        <div>
+          <span class="n">Bonus 2 </span>
+          <h3>30 Cas Commentés de Diagnostic de Cartes Électroniques</h3>
+          <p>Chaque page présente un cas complet avec une vraie panne d&#x27;atelier : ce qu&#x27;elle faisait, ce qu&#x27;on a regardé, ce qu&#x27;on a mesuré et où se trouvait le défaut. Du plus simple au plus difficile.</p>
+        </div>
+        <div class="acciones">
+          <a class="btn" href="bonus-2-30-cas-de-diagnostic.pdf" download="bonus-2-30-cas-de-diagnostic.pdf">⬇ Télécharger le PDF</a>
+          <a class="abrir" href="bonus-2-30-cas-de-diagnostic.pdf" target="_blank" rel="noopener">Ouvrir dans le navigateur →</a>
+          <span class="meta">PDF · 33 pages · 0,7 Mo</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/bono-3.webp" width="96" height="136" alt="Bonus 3 " loading="lazy">
+        <div>
+          <span class="n">Bonus 3 </span>
+          <h3>Guide Rapide des Datasheets, Broches et Points de Test</h3>
+          <p>Ce guide n&#x27;est pas fait pour lire le schéma : il sert à savoir quelle tension attendre sur chaque broche et où poser les pointes sur la carte réelle.</p>
+        </div>
+        <div class="acciones">
+          <a class="btn" href="bonus-3-datasheets-broches-points-de-test.pdf" download="bonus-3-datasheets-broches-points-de-test.pdf">⬇ Télécharger le PDF</a>
+          <a class="abrir" href="bonus-3-datasheets-broches-points-de-test.pdf" target="_blank" rel="noopener">Ouvrir dans le navigateur →</a>
+          <span class="meta">PDF · 19 pages · 0,4 Mo</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="img/bono-4.webp" width="96" height="136" alt="Bonus 4 " loading="lazy">
+        <div>
+          <span class="n">Bonus 4 </span>
+          <h3>Checklist de Sécurité et de Préparation pour le Diagnostic des Cartes</h3>
+          <p>Avant d&#x27;ouvrir une carte et avant chaque mise sous tension, relisez la page qui convient. Ainsi, vous ne perdez pas la panne d&#x27;origine et n&#x27;en ajoutez pas une nouvelle.</p>
+        </div>
+        <div class="acciones">
+          <a class="btn" href="bonus-4-checklist-securite-diagnostic.pdf" download="bonus-4-checklist-securite-diagnostic.pdf">⬇ Télécharger le PDF</a>
+          <a class="abrir" href="bonus-4-checklist-securite-diagnostic.pdf" target="_blank" rel="noopener">Ouvrir dans le navigateur →</a>
+          <span class="meta">PDF · 13 pages · 0,4 Mo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Par où commencer</h2>
+    <ol class="pasos">
+      <li>Téléchargez les 5 PDF et enregistrez-les sur votre téléphone ou votre ordinateur.</li>
+      <li>Si vous n&#x27;avez jamais diagnostiqué une carte, lisez tout le module 1 : c&#x27;est la méthode que reprennent toutes les autres fiches.</li>
+      <li>Si vous savez déjà ce que fait l&#x27;appareil, cherchez le symptôme dans l&#x27;index : ne s&#x27;allume pas (module 2), alimentation à découpage (module 3), s&#x27;allume mais ne fonctionne pas (module 4), une sortie qui n&#x27;agit pas (module 5) ou une panne intermittente (module 6).</li>
+    </ol>
+  </section>
+
+  <section class="sec">
+    <div class="nota"><h3>Conservez ce lien</h3><p>Cette page est votre accès au matériel à tout moment.</p></div>
+  </section>
+
+  <section class="proximo">
+    <h2>Prochaine étape</h2>
+    <p>Vous avez la méthode. La prochaine étape, c&#x27;est de l&#x27;utiliser : choisissez une carte que vous avez gardée, commencez par la fiche 1 et suivez le parcours du symptôme sans sauter d&#x27;étape.</p>
+  </section>
+</main>
+<footer class="pie">©️ Tous droits réservés.</footer>
+</body>
+</html>
